@@ -62,6 +62,23 @@ docker run --rm -v "$PWD/dist:/out" --entrypoint /bin/bash \
     ardour-win-builder -c 'cp -v /build/out/*.exe /out/'
 ```
 
+## GitHub Actions
+
+`.github/workflows/ardour-windows.yml` runs daily (and on manual
+dispatch). It:
+
+1. finds the newest stable Ardour tag (numeric `X.Y[.Z]` tags only),
+2. checks whether an unexpired `Ardour-<version>-w64-Setup` artifact
+   already exists, and skips the build if it does,
+3. builds through this repository's Dockerfile with BuildKit/GHA layer
+   caching, and
+4. uploads `Ardour-<version>-w64-Setup.exe` as an artifact of the run.
+
+Manual runs accept a version override and a `force` input to rebuild an
+already-built version. The build job has a 6-hour timeout (the maximum for
+standard GitHub-hosted runners); use a larger runner label if a full
+first-time compile does not fit.
+
 ## Notes
 
 - Verified output: `dist/Ardour-9.11.0-w64-Setup.exe` (about 91 MB),
