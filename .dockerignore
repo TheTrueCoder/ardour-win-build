@@ -1,0 +1,7 @@
+ardour/
+dist/
+out/
+.commandcode/
+.git/
+*.exe
+.cache/
